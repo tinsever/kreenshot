@@ -1,0 +1,93 @@
+{
+  "name": "kreenshot",
+  "displayName": "Kreenshot",
+  "description": "Create beautiful images of your code source code.",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tinsever/kreenshot"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "kreenshot.capture",
+        "title": "Kreenshot: Capture Selection"
+      }
+    ],
+    "configuration": {
+      "title": "Kreenshot",
+      "properties": {
+        "kreenshot.syntaxTheme": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "atom-one-dark",
+            "dracula",
+            "github-dark",
+            "github",
+            "monokai",
+            "vs2015",
+            "vs",
+            "solarized-dark",
+            "solarized-light",
+            "nord"
+          ],
+          "description": "The syntax highlighting theme to use. 'Auto' matches your VS Code light/dark mode."
+        },
+        "kreenshot.showWindowControls": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the macOS style window dots."
+        },
+        "kreenshot.showShadow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the window drop shadow."
+        },
+        "kreenshot.outline": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add a thin border outline around the window."
+        },
+        "kreenshot.defaultPadding": {
+          "type": "number",
+          "default": 40,
+          "description": "Default size of the background margin."
+        },
+        "kreenshot.backgroundColor": {
+          "type": "string",
+          "default": "#78ffd6",
+          "description": "Default hex color for the background."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "@vscode/test-cli": "^0.0.4",
+    "@vscode/test-electron": "^2.3.8"
+  }
+}
