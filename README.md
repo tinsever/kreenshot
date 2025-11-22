@@ -1,71 +1,63 @@
-# Kreenshot README
+# Kreenshot
+Create beautiful, shareable images of your code without leaving VS Code.
 
-This is the README for your extension "Kreenshot". After writing up a brief description, we recommend including the following sections.
+Kreenshot turns your code selection into a stunning, "Carbon-style" image. It automatically detects your theme, adds a customizable window frame, and lets you save to PNG, copy to clipboard, or tweet directly.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+*   Auto-Theming: Automatically detects if you are in Light or Dark mode and applies a matching syntax theme (`vs` or `vs2015`).
+*   Custom Window: Window controls, drop shadows, and glass outlines.
+*    Customization:
+    *   Adjust Padding.
+    *   Change Background Color (supports gradients or solid colors).
+    *   Toggle Shadows, Window Controls and Outlines.
+    *   Switch*Syntax Highlighting Themes (Dracula, Monokai, GitHub, etc.).
+*   Quick Actions:
+    *   Save as PNG
+    *   Copy to Clipboard
+    *   Share to Twitter
 
-For example if there is an image subfolder under your extension project workspace:
+## Usage
 
-\!\[feature X\]\(images/feature-x.png\)
+1.  Open any file in VS Code.
+2.  Select the code you want to snapshot.
+3.  Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+4.  Run `Kreenshot: Capture Selection`.
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+A preview window will open to the side. Customize your shot and click Save or Copy!
 
-## Requirements
+## Configuration
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+You can customize the defaults in your VS Code settings:
 
-## Extension Settings
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `kreenshot.syntaxTheme` | `"auto"` | The syntax highlighting theme. "Auto" matches your editor mode. |
+| `kreenshot.defaultPadding` | `40` | Default padding (margin) size around the code window. |
+| `kreenshot.backgroundColor` | `"#78ffd6"` | Default background color (Hex). |
+| `kreenshot.showWindowControls` | `true` | Show window dots. |
+| `kreenshot.showShadow` | `true` | Show drop shadow behind the window. |
+| `kreenshot.outline` | `false` | Add a thin white border outline. |
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+## Installation
 
-For example:
+### From Marketplace
+*Coming soon...*
 
-This extension contributes the following settings:
+### From VSIX (Manual)
+1.  Download the latest `.vsix` release.
+2.  In VS Code, go to `Extensions > ... > **Install from VSIX...`
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+## Contributing
 
-## Known Issues
+Contributions are welcome!
+1.  Fork the repository.
+2.  Install dependencies: `npm install`
+3.  Download media assets: Run `install_media.cmd` (Windows) or curl commands manually.
+4.  Run `npm run watch` to build.
+5.  Press `F5` to debug.
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+## License
 
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+This project is licensed under the [MIT License](LICENSE).
+Third-party components are subject to their respective licenses. See `THIRD_PARTY_NOTICES.txt` for details.
